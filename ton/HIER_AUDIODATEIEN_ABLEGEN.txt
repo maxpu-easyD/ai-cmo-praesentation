@@ -1,0 +1,2 @@
+Hier die Audiodateien ablegen: f1.wav … f18.wav (oder .mp3 / .m4a).
+Am einfachsten mit vertonen.py erzeugen, siehe ANLEITUNG.txt.
