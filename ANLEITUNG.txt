@@ -1,0 +1,71 @@
+AI-CMO · Präsentation mit KI-Stimme
+====================================
+
+Inhalt des Ordners
+  praesentation.html   Die Präsentation. Im Browser öffnen: ohne Ton klickbar,
+                       mit Ton spricht sie Folie für Folie und zeigt dabei die Pfeile.
+  texte/               Die 18 Sprechtexte (f01.txt … f18.txt), eine Datei je Folie.
+  ton/                 Hier kommen die Audiodateien hinein: f1.wav … f18.wav
+                       (alternativ .mp3 oder .m4a, gleiche Nummerierung).
+  vertonen.py          Erzeugt alle 18 Audiodateien mit einer KI-Stimme von Google.
+
+
+1. KI-Stimme erzeugen – Weg A: mit dem Skript (so wie bei ki-bav.com)
+---------------------------------------------------------------------
+  1. Python 3 installieren (python.org), dann im Terminal:
+        pip install google-genai
+  2. In Google AI Studio (aistudio.google.com) einen API-Schlüssel anlegen.
+  3. Schlüssel setzen:
+        macOS/Linux:  export GEMINI_API_KEY="dein-schluessel"
+        Windows:      setx GEMINI_API_KEY "dein-schluessel"   (danach neues Terminal öffnen)
+                      oder nur für das offene PowerShell-Fenster:  $env:GEMINI_API_KEY="dein-schluessel"
+  4. Im Ordner ausführen:
+        python vertonen.py
+     Danach liegen ton/f1.wav … ton/f18.wav bereit.
+
+     Unter Windows heißt der Befehl oft  py vertonen.py
+
+  Stimme ändern (Kore = weiblich, Iapetus = männlich):
+        macOS/Linux:          TTS_VOICE=Kore python vertonen.py
+        Windows PowerShell:   $env:TTS_VOICE="Kore"   danach   python vertonen.py
+        Windows CMD:          set TTS_VOICE=Kore      danach   python vertonen.py
+  Nur einzelne Folien neu vertonen:   python vertonen.py 3 7
+
+  Falls das neueste Sprachmodell für euren Schlüssel nicht verfügbar ist, schaltet das
+  Skript automatisch auf das ältere Modell um und sagt das im Terminal an.
+
+
+2. KI-Stimme erzeugen – Weg B: ohne Programmieren
+-------------------------------------------------
+  Den Text aus texte/f01.txt in ein Sprach-KI-Werkzeug kopieren (z. B. den
+  Sprachbereich in Google AI Studio oder einen anderen Text-to-Speech-Dienst),
+  Audiodatei herunterladen und als ton/f1.mp3 speichern. Für alle 18 Folien
+  wiederholen. Wichtig ist nur die Nummer im Dateinamen: Folie 1 = f1, Folie 18 = f18.
+
+
+3. Anhören und prüfen
+---------------------
+  praesentation.html öffnen und auf „Mit Ton ansehen“ klicken.
+  Tasten: → weiter, ← zurück, T Ton an/aus, F Vollbild. Auf dem Handy wischen.
+  „automatisch weiter“ aus = nach jeder Folie pulsiert der Weiter-Pfeil und wartet.
+  Fehlt eine Datei, sagt die Präsentation, welche.
+
+  Aussprache: Klingt ein Begriff falsch (z. B. AI-CMO oder easyMedia-AI), den Text in
+  texte/fNN.txt so schreiben, wie er gesprochen werden soll, und nur diese Folie neu
+  vertonen (python vertonen.py NN).
+
+
+Umstieg von der Fassung mit 15 Folien
+-------------------------------------
+  Diese Fassung hat 18 Folien, die Nummern haben sich verschoben und die Texte sind
+  gestrafft. Die alten Audiodateien deshalb nicht weiterverwenden, sondern alle neu
+  vertonen:  python vertonen.py
+
+
+4. Teilen
+---------
+  Den ganzen Ordner auf einen Webspace laden (wie bei ki-bav.com) oder als ZIP
+  verschicken. praesentation.html und der Ordner ton/ müssen nebeneinander liegen.
+
+Hinweis: Die Sprechtexte werden zur Vertonung an den gewählten Dienst geschickt.
+Bei vertraulichen Inhalten vorher dessen Bedingungen prüfen.
